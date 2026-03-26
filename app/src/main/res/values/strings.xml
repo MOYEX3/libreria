@@ -1,0 +1,99 @@
+<resources>
+    <string name="app_name">Gestión de Recursos Escolar</string>
+
+    <!-- Navegación y Botones -->
+    <string name="btn_add">Agregar</string>
+    <string name="btn_edit">Editar</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_back">Atrás</string>
+    <string name="btn_take_photo">Tomar Foto</string>
+    <string name="btn_select_photo">Seleccionar Foto</string>
+    <string name="btn_remove_photo">Eliminar Foto</string>
+
+    <!-- Pantalla Principal - Escuelas -->
+    <string name="schools_title">Escuelas</string>
+    <string name="add_school">Agregar Escuela</string>
+    <string name="school_name">Nombre de la Escuela</string>
+    <string name="no_schools">No hay escuelas registradas</string>
+
+    <!-- Maestros -->
+    <string name="teachers_title">Maestros</string>
+    <string name="add_teacher">Agregar Maestro</string>
+    <string name="teacher_name">Nombre del Maestro</string>
+    <string name="teacher_level">Nivel Educativo</string>
+    <string name="level_parvulos">Párvulos</string>
+    <string name="level_primaria">Primaria</string>
+    <string name="select_level">Seleccione un nivel</string>
+    <string name="no_teachers">No hay maestros en esta escuela</string>
+
+    <!-- Recursos -->
+    <string name="valija">Valija</string>
+    <string name="valija_quetzales">Valija (Q)</string>
+    <string name="gratuity">Gratuidad</string>
+    <string name="quantity">Cantidad</string>
+    <string name="initial_quantity">Cantidad Inicial</string>
+    <string name="current_quantity">Cantidad Actual</string>
+    <string name="saldo_anterior">Saldo Anterior</string>
+    <string name="saldo_valija_anterior">Saldo Valija Anterior (Q)</string>
+    <string name="saldo_gratuidad_anterior">Saldo Gratuidad Anterior</string>
+    <string name="saldo_utiles_restante">Saldo Útiles Restante (Q)</string>
+    <string name="total_valija">Total Valija (Q)</string>
+    <string name="total_gratuidad">Total Gratuidad</string>
+
+    <!-- Donación -->
+    <string name="donacion">Donación</string>
+    <string name="donacion_actual">Donación Actual (Q)</string>
+    <string name="saldo_donacion_anterior">Saldo Donación Anterior (Q)</string>
+    <string name="total_donacion">Total Donación (Q)</string>
+
+    <!-- Complemento -->
+    <string name="complemento">Complemento</string>
+    <string name="cantidad_ninos">Cantidad de Niños</string>
+    <string name="monto_por_nino">Monto por Niño (Q)</string>
+    <string name="total_complemento">Total Complemento (Q)</string>
+
+    <!-- Movimientos -->
+    <string name="persona_retira">Persona que Retira</string>
+
+    <!-- Movimientos -->
+    <string name="movements_title">Movimientos</string>
+    <string name="add_movement">Registrar Movimiento</string>
+    <string name="movement_type">Tipo de Movimiento</string>
+    <string name="entry">Entrada</string>
+    <string name="exit">Salida</string>
+    <string name="select_movement_type">Seleccione tipo</string>
+    <string name="description">Descripción (opcional)</string>
+    <string name="date">Fecha</string>
+    <string name="time">Hora</string>
+    <string name="no_movements">No hay movimientos registrados</string>
+
+    <!-- Mensajes de Validación -->
+    <string name="error_empty_field">Este campo no puede estar vacío</string>
+    <string name="error_invalid_name">El nombre debe tener entre 3 y 100 caracteres</string>
+    <string name="error_invalid_quantity">La cantidad debe ser un número positivo</string>
+    <string name="error_select_school">Debe seleccionar una escuela</string>
+    <string name="error_select_level">Debe seleccionar un nivel</string>
+    <string name="error_select_teacher">Debe seleccionar un maestro</string>
+    <string name="error_select_resource">Debe seleccionar un recurso</string>
+    <string name="error_select_movement_type">Debe seleccionar tipo de movimiento</string>
+
+    <!-- Mensajes de Éxito -->
+    <string name="success_saved">Datos guardados exitosamente</string>
+    <string name="success_deleted">Datos eliminados exitosamente</string>
+    <string name="success_updated">Datos actualizados exitosamente</string>
+
+    <!-- Diálogos -->
+    <string name="confirm_delete">¿Está seguro de eliminar?</string>
+    <string name="delete_school_message">¿Eliminar escuela y todos sus maestros?</string>
+    <string name="delete_teacher_message">¿Eliminar maestro y su historial?</string>
+    <string name="delete_movement_message">¿Eliminar este movimiento?</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+
+    <!-- Otros -->
+    <string name="teacher_details">Detalles del Maestro</string>
+    <string name="school_details">Detalles de la Escuela</string>
+    <string name="history">Historial</string>
+</resources>

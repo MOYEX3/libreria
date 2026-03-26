@@ -1,0 +1,380 @@
+{
+  "aplicacion": {
+    "nombre": "Gestión de Recursos Escolar",
+    "version": "2.0",
+    "descripcion": "App para gestionar valija, gratuidad, donación y complemento en escuelas",
+    "fecha_mejoras": "2025-03-26"
+  },
+  "modelos": {
+    "School": {
+      "campos": [
+        {
+          "nombre": "id",
+          "tipo": "int",
+          "descripcion": "ID único de la escuela (PK)"
+        },
+        {
+          "nombre": "name",
+          "tipo": "String",
+          "descripcion": "Nombre de la escuela",
+          "validacion": "UNIQUE, NOT NULL"
+        },
+        {
+          "nombre": "donacion_actual",
+          "tipo": "double",
+          "descripcion": "Donación actual en Quetzales",
+          "nuevo": true,
+          "default": 0
+        },
+        {
+          "nombre": "saldo_donacion_anterior",
+          "tipo": "double",
+          "descripcion": "Saldo de donación de años anteriores",
+          "nuevo": true,
+          "default": 0
+        }
+      ],
+      "calculos": {
+        "total_donacion": "donacion_actual + saldo_donacion_anterior"
+      }
+    },
+    "Teacher": {
+      "campos": [
+        {
+          "nombre": "id",
+          "tipo": "int",
+          "descripcion": "ID único del maestro"
+        },
+        {
+          "nombre": "name",
+          "tipo": "String",
+          "descripcion": "Nombre del maestro"
+        },
+        {
+          "nombre": "level",
+          "tipo": "String",
+          "descripcion": "Nivel: Párvulos o Primaria"
+        },
+        {
+          "nombre": "school_id",
+          "tipo": "int",
+          "descripcion": "FK a School"
+        },
+        {
+          "nombre": "saldo_valija_anterior",
+          "tipo": "double",
+          "descripcion": "Saldo de valija (Q) de años anteriores",
+          "nuevo": true,
+          "default": 0
+        },
+        {
+          "nombre": "saldo_gratuidad_anterior",
+          "tipo": "int",
+          "descripcion": "Saldo de gratuidad de años anteriores",
+          "nuevo": true,
+          "default": 0
+        },
+        {
+          "nombre": "saldo_utiles_restante",
+          "tipo": "double",
+          "descripcion": "Saldo de útiles restante (Q)",
+          "nuevo": true,
+          "default": 0
+        }
+      ],
+      "calculos": {
+        "total_valija": "valija_actual + saldo_valija_anterior",
+        "total_gratuidad": "gratuidad_actual + saldo_gratuidad_anterior"
+      }
+    },
+    "Resource": {
+      "campos": [
+        {
+          "nombre": "id",
+          "tipo": "int",
+          "descripcion": "ID único del recurso"
+        },
+        {
+          "nombre": "teacher_id",
+          "tipo": "int",
+          "descripcion": "FK a Teacher"
+        },
+        {
+          "nombre": "type",
+          "tipo": "String",
+          "descripcion": "Tipo: Valija o Gratuidad"
+        },
+        {
+          "nombre": "quantity",
+          "tipo": "int",
+          "descripcion": "Cantidad actual"
+        },
+        {
+          "nombre": "valija_quetzales",
+          "tipo": "double",
+          "descripcion": "Valija en Quetzales (moneda)",
+          "nuevo": true,
+          "default": 0
+        }
+      ]
+    },
+    "Movement": {
+      "campos": [
+        {
+          "nombre": "id",
+          "tipo": "int",
+          "descripcion": "ID único del movimiento"
+        },
+        {
+          "nombre": "teacher_id",
+          "tipo": "int",
+          "descripcion": "FK a Teacher"
+        },
+        {
+          "nombre": "resource_type",
+          "tipo": "String",
+          "descripcion": "Tipo de recurso: Valija o Gratuidad"
+        },
+        {
+          "nombre": "movement_type",
+          "tipo": "String",
+          "descripcion": "Tipo: Entrada o Salida"
+        },
+        {
+          "nombre": "quantity",
+          "tipo": "int",
+          "descripcion": "Cantidad"
+        },
+        {
+          "nombre": "description",
+          "tipo": "String",
+          "descripcion": "Descripción opcional"
+        },
+        {
+          "nombre": "timestamp",
+          "tipo": "long",
+          "descripcion": "Fecha/hora del movimiento"
+        },
+        {
+          "nombre": "image_path",
+          "tipo": "String",
+          "descripcion": "Ruta de imagen asociada"
+        },
+        {
+          "nombre": "persona_que_retira",
+          "tipo": "String",
+          "descripcion": "Persona que retira el recurso",
+          "nuevo": true,
+          "validacion": "NOT NULL",
+          "default": ""
+        }
+      ]
+    },
+    "Complemento": {
+      "nuevo": true,
+      "campos": [
+        {
+          "nombre": "id",
+          "tipo": "int",
+          "descripcion": "ID único del complemento"
+        },
+        {
+          "nombre": "escuela_id",
+          "tipo": "int",
+          "descripcion": "FK a School",
+          "validacion": "UNIQUE"
+        },
+        {
+          "nombre": "cantidad_niños",
+          "tipo": "int",
+          "descripcion": "Cantidad de niños",
+          "default": 0
+        },
+        {
+          "nombre": "monto_por_niño",
+          "tipo": "double",
+          "descripcion": "Monto por niño en Quetzales",
+          "default": 0
+        },
+        {
+          "nombre": "total",
+          "tipo": "double",
+          "descripcion": "Total calculado",
+          "default": 0
+        }
+      ],
+      "calculos": {
+        "total": "cantidad_niños * monto_por_niño"
+      }
+    }
+  },
+  "tablas_bd": {
+    "schools": {
+      "modificada": true,
+      "nuevas_columnas": [
+        "donacion_actual REAL DEFAULT 0",
+        "saldo_donacion_anterior REAL DEFAULT 0"
+      ]
+    },
+    "teachers": {
+      "modificada": true,
+      "nuevas_columnas": [
+        "saldo_valija_anterior REAL DEFAULT 0",
+        "saldo_gratuidad_anterior INTEGER DEFAULT 0",
+        "saldo_utiles_restante REAL DEFAULT 0"
+      ]
+    },
+    "resources": {
+      "modificada": true,
+      "nuevas_columnas": [
+        "valija_quetzales REAL DEFAULT 0"
+      ]
+    },
+    "movements": {
+      "modificada": true,
+      "nuevas_columnas": [
+        "persona_que_retira TEXT NOT NULL DEFAULT ''"
+      ]
+    },
+    "complemento": {
+      "nueva": true,
+      "estructura": {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "escuela_id": "INTEGER NOT NULL UNIQUE",
+        "cantidad_niños": "INTEGER NOT NULL DEFAULT 0",
+        "monto_por_niño": "REAL NOT NULL DEFAULT 0",
+        "total": "REAL NOT NULL DEFAULT 0",
+        "fk": "FOREIGN KEY(escuela_id) REFERENCES schools(id)"
+      }
+    }
+  },
+  "daos": {
+    "TeacherDAO": {
+      "modificado": true,
+      "metodos_actualizados": [
+        "insertTeacher()",
+        "updateTeacher()",
+        "getTeacherById()",
+        "getTeachersBySchool()",
+        "getAllTeachers()",
+        "getTeachersBySchoolAndLevel()"
+      ]
+    },
+    "SchoolDAO": {
+      "modificado": true,
+      "metodos_actualizados": [
+        "insertSchool()",
+        "updateSchool()",
+        "getSchoolById()",
+        "getAllSchools()"
+      ]
+    },
+    "MovementDAO": {
+      "modificado": true,
+      "metodos_actualizados": [
+        "insertMovement()",
+        "updateMovement()",
+        "getMovementById()",
+        "getMovementsByTeacher()",
+        "getMovementsByTeacherAndResource()",
+        "getMovementsByTeacherAndDateRange()",
+        "getAllMovements()"
+      ]
+    },
+    "ResourceDAO": {
+      "modificado": true,
+      "metodos_actualizados": [
+        "insertResource()",
+        "updateResource()",
+        "getResourceById()",
+        "getResourcesByTeacher()",
+        "getResourceByTeacherAndType()",
+        "getAllResources()"
+      ]
+    },
+    "ComplementoDAO": {
+      "nuevo": true,
+      "metodos": [
+        "insertComplemento()",
+        "updateComplemento()",
+        "deleteComplemento()",
+        "getComplementoById()",
+        "getComplementoByEscuela()",
+        "getAllComplementos()"
+      ]
+    }
+  },
+  "migracion_bd": {
+    "de_version": 1,
+    "a_version": 2,
+    "tipo": "ALTER TABLE",
+    "preserva_datos": true,
+    "pasos": [
+      "ALTER TABLE schools ADD COLUMN donacion_actual REAL DEFAULT 0",
+      "ALTER TABLE schools ADD COLUMN saldo_donacion_anterior REAL DEFAULT 0",
+      "ALTER TABLE teachers ADD COLUMN saldo_valija_anterior REAL DEFAULT 0",
+      "ALTER TABLE teachers ADD COLUMN saldo_gratuidad_anterior INTEGER DEFAULT 0",
+      "ALTER TABLE teachers ADD COLUMN saldo_utiles_restante REAL DEFAULT 0",
+      "ALTER TABLE resources ADD COLUMN valija_quetzales REAL DEFAULT 0",
+      "ALTER TABLE movements ADD COLUMN persona_que_retira TEXT DEFAULT ''",
+      "CREATE TABLE complemento (...)"
+    ]
+  },
+  "validaciones": {
+    "persona_retira": {
+      "tipo": "String",
+      "requerido": true,
+      "minimo_caracteres": 1,
+      "error_mensaje": "Debe indicar quién retira el recurso"
+    },
+    "valija_quetzales": {
+      "tipo": "double",
+      "minimo": 0,
+      "error_mensaje": "Debe ser un número positivo"
+    },
+    "cantidad_ninos": {
+      "tipo": "int",
+      "minimo": 0,
+      "error_mensaje": "Debe ser un número positivo"
+    },
+    "monto_por_nino": {
+      "tipo": "double",
+      "minimo": 0,
+      "error_mensaje": "Debe ser un número positivo"
+    }
+  },
+  "archivos_modificados": {
+    "modelos": [
+      "Teacher.java",
+      "School.java",
+      "Movement.java",
+      "Resource.java",
+      "Complemento.java (NUEVO)"
+    ],
+    "database": [
+      "DatabaseHelper.java",
+      "TeacherDAO.java",
+      "SchoolDAO.java",
+      "MovementDAO.java",
+      "ResourceDAO.java",
+      "ComplementoDAO.java (NUEVO)"
+    ],
+    "framework": [
+      "AndroidManifest.xml",
+      "strings.xml",
+      "file_paths.xml"
+    ],
+    "documentacion": [
+      "MEJORAS_IMPLEMENTADAS.md (NUEVA)",
+      "GUIA_ACTUALIZACION_UI.md (NUEVA)",
+      "RESUMEN_MEJORAS.md (NUEVA)"
+    ]
+  },
+  "compilacion": {
+    "min_sdk": 24,
+    "target_sdk": 36,
+    "java_version": 11,
+    "gradle": "8.x"
+  }
+}
+
